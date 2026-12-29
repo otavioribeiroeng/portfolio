@@ -14,7 +14,7 @@ Página com sistemas web que desenvolvi e uma demonstração navegável.
 
 ## Neste repositório
 
-- `index.html`: a página do portfólio, em HTML e CSS puros.
+- `index.html`: o portfólio em formato de área de trabalho, com janelas, animações e adaptação a qualquer tela. HTML, CSS e JavaScript puros, sem bibliotecas.
 - `demo/`: interface do sistema de produção rodando sem servidor. [Abrir a demonstração](https://otavioribeiroeng.github.io/portfolio/demo/)
 
 Os dados da demonstração são fictícios e ficam só no navegador de quem acessa. O código completo dos sistemas é privado, por pertencer a produtos e clientes em uso.

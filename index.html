@@ -1,78 +1,167 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfólio de Otávio Ribeiro</title>
-<meta name="description" content="Portfólio de Otávio Ribeiro, desenvolvedor full-stack: sistemas web com telas e uma demonstração navegável.">
-<meta property="og:title" content="Portfólio de Otávio Ribeiro"><meta property="og:description" content="Sistemas web para empresas reais, com telas e demonstração navegável."><meta property="og:image" content="https://otavioribeiroeng.github.io/portfolio/c-tempo-real.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<meta name="description" content="Portfólio de Otávio Ribeiro, desenvolvedor full-stack: três sistemas web, com demonstração navegável.">
+<meta property="og:title" content="Portfólio de Otávio Ribeiro"><meta property="og:description" content="Desenvolvedor full-stack. Abra os sistemas e use a demonstração."><meta property="og:image" content="https://otavioribeiroeng.github.io/portfolio/capa.jpg"><meta property="og:url" content="https://otavioribeiroeng.github.io/portfolio/"><link rel="icon" href="otavio.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1020);--ink:light-dark(#0d1324,#eef1fa);--soft:light-dark(#4a5268,#b3bbd1);--line:light-dark(#d9deea,#2a3250);--blue:#1f49d6;--link:light-dark(#1f49d6,#9db4ff);--sun:#ffd23f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
-h3{font-size:19px;font-weight:700}
-p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}
-a{color:var(--link)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;border:0;font:700 16px "Red Hat Text",sans-serif;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff}
+:root{color-scheme:light;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--bar:calc(46px + var(--st));--livre:calc(100dvh - var(--bar) - 142px - var(--sb));--ink:#0d2b33;--soft:#48646b;--teal:#17637a;--coral:#d9482b;--line:#dce8e8}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#17637a;color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif}
+h1,h2,p,ul{margin:0}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:11px;background:var(--teal);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.go:hover{transform:translateY(-2px);background:#0f4a5e}.go.alt{background:#e6f1f1;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--blue);color:#fff;overflow:clip}
-header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
-h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;margin-bottom:18px}
-header p{font-size:19px}header .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-header .btn{background:#fff;color:#12329e}header .btn.y{background:var(--sun);color:#0d1324}
-header small{display:block;margin-top:18px;font-size:15px}header small a{color:#fff}
-.pic{position:relative;margin-right:-14vw;padding-bottom:70px}
-.pic img{border-radius:10px;box-shadow:0 24px 50px #0a1a5c80}
-.pic .ph{position:absolute;left:-24px;bottom:0;width:27%;border:3px solid #fff}
-@media(max-width:820px){header .in{grid-template-columns:minmax(0,1fr)}.pic{margin-right:-6vw}.pic .ph{left:0}}
+#sky,#sky>*{position:absolute;inset:0}#sky{overflow:hidden;z-index:0}
+.ceu{opacity:0;transition:opacity 1.6s}
+.ceu.manha{background:linear-gradient(#a9dfe6,#fbe3c4 62%,#f7c9a0)}.ceu.dia{background:linear-gradient(#7cc9da,#c9eee6 65%)}
+.ceu.tarde{background:linear-gradient(#5b4a86,#e07a66 48%,#ffc98a 72%)}.ceu.noite{background:linear-gradient(#071a33,#16455f 70%)}
+[data-t=manha] .ceu.manha,[data-t=dia] .ceu.dia,[data-t=tarde] .ceu.tarde,[data-t=noite] .ceu.noite{opacity:1}
+#astro{inset:auto!important;left:74%!important;top:0!important;width:clamp(100px,15vw,210px);aspect-ratio:1;border-radius:50%;background:#fff3cf;transition:transform 1.8s cubic-bezier(.2,.8,.2,1),background 1.6s;transform:translateY(105vh)}
+.on[data-t=manha] #astro{transform:translateY(34vh)}.on[data-t=dia] #astro{transform:translateY(10vh)}.on[data-t=tarde] #astro{transform:translateY(46vh);background:#ffdf9e}.on[data-t=noite] #astro{transform:translateY(12vh) scale(.6);background:#eef4ff}
+#est{opacity:0;transition:opacity 1.6s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,#0000),radial-gradient(2px 2px at 28% 9%,#fff,#0000),radial-gradient(1.5px 1.5px at 41% 27%,#fff,#0000),radial-gradient(2px 2px at 57% 12%,#fff,#0000),radial-gradient(1.5px 1.5px at 66% 31%,#fff,#0000),radial-gradient(2px 2px at 90% 22%,#fff,#0000),radial-gradient(1.5px 1.5px at 7% 38%,#fff,#0000),radial-gradient(1.5px 1.5px at 96% 7%,#fff,#0000)}
+[data-t=noite] #est{opacity:.9}
+.nuv{inset:auto!important;width:260px;height:54px;border-radius:60px;background:#ffffff8c;animation:voa linear infinite}
+.nuv::before{content:"";position:absolute;left:52px;bottom:18px;width:120px;height:74px;border-radius:60px;background:inherit}
+.nuv.a{top:17%!important;animation-duration:95s;animation-delay:-30s}.nuv.b{top:31%!important;scale:.65;animation-duration:140s;animation-delay:-100s}.nuv.c{top:9%!important;scale:.5;animation-duration:120s;animation-delay:-64s}
+[data-t=noite] .nuv{opacity:.12}@keyframes voa{from{transform:translateX(-320px)}to{transform:translateX(calc(100vw + 320px))}}
+#mor{inset:auto -4% -6% -4%!important;height:52%;transition:filter 1.6s}#mor svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s ease-out}
+[data-t=noite] #mor{filter:brightness(.5)}[data-t=tarde] #mor{filter:saturate(.8) brightness(.85)}
+#bar{position:relative;z-index:900;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:var(--st) calc(20px + var(--sr)) 0 calc(20px + var(--sl));background:#ffffffd9;font-weight:600;font-size:15px}
+#bar div{display:flex;align-items:center;gap:16px}#hora{font-variant-numeric:tabular-nums}
+#ceu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:10px}#ceu:hover{background:#0001}#ceu svg{width:22px}
 </style>
-<header class="band"><div class="in"><div>
-<h1>Otávio Ribeiro</h1>
-<p>Desenvolvedor full-stack. Crio sistemas web para empresas reais, da conversa com o cliente à publicação, usando IA em todas as etapas.</p>
-<div class="go"><a class="btn y" href="#confeccao">Testar um sistema</a><a class="btn" href="https://www.linkedin.com/in/ot%C3%A1vio-ribeiro07/">LinkedIn</a><a class="btn" href="https://github.com/otavioribeiroeng">GitHub</a></div>
-<small>Joaçaba, SC · <a href="mailto:otaviorbrs@gmail.com">otaviorbrs@gmail.com</a></small>
-</div><div class="pic"><img src="c-tempo-real.jpg" width="1440" height="900" alt="Tela de produção em tempo real, com um cartão para cada costureira"><img class="ph" src="rz-ficha.jpg" width="840" height="1310" alt="Painel do CRM com a ficha do cliente"></div></div></header>
+<div id="sky" data-t="dia" aria-hidden="true"><div class="ceu manha"></div><div class="ceu dia"></div><div class="ceu tarde"></div><div class="ceu noite"></div><div id="est"></div><div id="astro"></div><div class="nuv a"></div><div class="nuv b"></div><div class="nuv c"></div>
+<div id="mor"><svg data-p="8" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path fill="#4aa3ae" d="M0 150C150 70 260 60 390 130S640 210 790 110s290-60 410 30v260H0z"/></svg><svg data-p="16" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path fill="#2b7f90" d="M0 220c170-90 310-50 450 0s260 50 400-20 250-50 350 0v200H0z"/></svg><svg data-p="28" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path fill="#0f4a5e" d="M0 300c200-80 420-70 620-20s400 20 580-40v160H0z"/></svg></div></div>
+<header id="bar"><span>Otávio Ribeiro</span><div><button id="ceu" aria-label="Mudar a hora do céu" title="Mudar a hora do céu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button><span id="hora"></span></div></header>
 <style>
-.pj{border-bottom:1px solid var(--line)}.pj .in{display:grid;gap:30px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
-.top p{color:var(--soft);margin-top:12px}.top ul{margin:0;padding-left:20px;display:grid;gap:8px}
-.st{color:var(--soft);font-size:15px;max-width:none}.st b{color:var(--ink)}
-.shot{border-radius:10px;border:1px solid var(--line);width:100%}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:#0e0d0c;border-radius:12px;padding:clamp(16px,3vw,36px);align-items:start}
-.three figure{margin:0}.three img{border-radius:8px;border:1px solid #3a352f;width:100%;aspect-ratio:840/1310;object-fit:cover;object-position:top}
-figcaption{margin-top:12px;color:#f3efe9;font-size:15px}
-#box{position:relative}#box .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sun);color:#0d1324;box-shadow:0 8px 30px #0006;white-space:nowrap}
-#box iframe{width:100%;height:min(82vh,860px);border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
-.note{font-size:15px;color:var(--soft);max-width:none}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three img{aspect-ratio:1}#box img{min-height:240px;object-fit:cover;object-position:left top}}
+#desk{position:absolute;inset:var(--bar) 0 0;z-index:1}
+.w{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 54px #06303c59;max-height:var(--livre);transition:box-shadow .3s}
+.w[hidden]{display:none}.w.at{box-shadow:0 34px 80px #06303c8c}
+.t{flex:none;display:flex;align-items:center;gap:2px;height:44px;padding:0 8px;background:#e9f2f2;font-size:14px;font-weight:600;cursor:grab;user-select:none;touch-action:none}.t:active{cursor:grabbing}.t span{margin-left:8px}
+.t button{width:26px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}.t button::before{content:"";width:14px;height:14px;border-radius:50%;background:#f26a4b;transition:transform .2s}.t button+button::before{background:#f4b63f}.t button+button+button::before{background:#48b685}.t button:hover::before{transform:scale(1.3)}
+.c{overflow:auto;flex:1}.p{padding:24px}
+.w.max{left:12px!important;top:12px!important;width:calc(100vw - 24px)!important;height:var(--livre)}
+#me{left:3%;top:4%;width:clamp(330px,26vw,470px)}#prod{left:33%;top:7%;width:min(56vw,1180px,calc((var(--livre) - 150px)*1.6))}#luot{left:12%;top:46%;width:clamp(380px,28vw,540px)}#crm{left:60%;top:36%;width:clamp(500px,35vw,680px)}#fale{left:36%;top:22%;width:clamp(340px,26vw,440px)}
+#me h1{font-size:clamp(32px,2.7vw,50px);line-height:1.04;letter-spacing:-.04em;font-weight:700}#me p{margin-top:12px;color:var(--soft)}#me p b{color:var(--ink)}
+.eu1{display:flex;align-items:center;gap:18px}.eu1 img{flex:none;width:clamp(84px,7vw,120px);height:auto;border-radius:50%}#me .eu1 h1{font-size:clamp(25px,2.05vw,38px)}
+#troca{display:inline-block;color:var(--coral);font-weight:600}
+.li{list-style:none;padding:0;margin-top:18px;border-top:1px solid var(--line)}.li button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-weight:600;font-size:15px;transition:padding .2s}.li button:hover{padding-left:12px}.li small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff}.i svg{width:58%}
+#dock{position:absolute;z-index:950;left:50%;bottom:calc(18px + var(--sb));translate:-50% 0;display:flex;align-items:flex-end;gap:10px;padding:12px 16px;border-radius:26px;background:#ffffffd1}
+#dock button,#dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;border:0;background:none;padding:0 0 7px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+#dock .i{width:58px;height:58px;border-radius:17px;transform-origin:50% 100%;transition:transform .16s ease-out}
+#dock .ab::after{content:"";position:absolute;bottom:-1px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.pula{animation:pula .7s cubic-bezier(.3,.7,.4,1)}@keyframes pula{30%{translate:0 -26px}55%{translate:0 0}75%{translate:0 -9px}}
+
 </style>
-<main>
-<section class="band pj" id="confeccao"><div class="in">
-<div class="top"><div><h2>Gestão da produção para confecção</h2><p>A gestão precisava saber o que cada costureira estava produzindo, em qual etapa e se o pedido sairia no prazo. O sistema mostra isso na hora.</p></div>
-<ul><li>Pedido dividido em lotes e etapas, com início, pausa e conclusão registrados</li><li>App de celular sem login, com QR code, feito para costureiras mais velhas</li><li>Painel para TV, orçamentos, qualidade, financeiro e relatórios em PDF e Excel</li></ul></div>
-<div id="box"><img class="shot" src="c-inicio.jpg" width="1440" height="900" alt="Painel inicial com peças prontas por dia e situação dos pedidos"><button class="btn" id="abrir">Abrir demonstração</button></div>
-<p class="note">Demonstração com empresas, pessoas e valores fictícios. O que você alterar fica só no seu navegador.</p>
-<p class="st"><b>Tecnologias:</b> JavaScript, API na Vercel, PostgreSQL/Supabase</p>
-</div></section>
-<section class="band pj" id="crm"><div class="in">
-<div class="top"><div><h2>CRM ligado ao WhatsApp para estúdio de tatuagem</h2><p>A venda acontecia no WhatsApp e o registro ficava para depois. Uma extensão de navegador coloca o CRM do estúdio ao lado da conversa e registra o atendimento no pipeline.</p></div>
-<ul><li>Lê a conversa aberta e resume estilo, local, tamanho e orçamento do cliente</li><li>Avisa quando o valor combinado difere do sistema ou quando chega um comprovante</li><li>Agenda sem sair da conversa e nunca envia mensagem sozinho</li></ul></div>
-<div class="three"><figure><img style="aspect-ratio:auto" src="rz-lista.jpg" width="840" height="820" alt="Lista de retornos do dia"><figcaption>Retornos do dia, com o próximo passo de cada cliente</figcaption></figure><figure><img src="rz-ficha.jpg" width="840" height="1310" alt="Ficha do cliente com avisos"><figcaption>Ficha e avisos tirados da conversa</figcaption></figure><figure><img src="rz-agenda.jpg" width="776" height="1600" alt="Horários livres para agendar"><figcaption>Horários livres e reserva da sessão</figcaption></figure></div>
-<p class="note">Telas do painel com dados fictícios. O sistema do estúdio tem acesso restrito à equipe.</p>
-<p class="st"><b>Tecnologias:</b> Next.js, Supabase, Vercel, extensão para Chrome e Opera, IA</p>
-</div></section>
-<section class="band pj" id="luot"><div class="in">
-<div class="top"><div><h2>LUOT Service, plataforma para prestadores de serviço</h2><p>Produto próprio, no ar. O cliente encontra o profissional; o prestador organiza agenda, orçamentos, ordens de serviço, vendas, estoque e financeiro.</p></div>
-<ul><li>25 categorias de prestador e mais de 60 telas</li><li>Mais de 900 testes automatizados e publicação automática</li><li>Dados de cada empresa isolados no próprio banco (RLS)</li></ul></div>
-<a href="https://luottech.com.br"><img class="shot" src="luot.jpg" width="1374" height="768" alt="Página inicial da LUOT Service"></a>
-<p><a class="btn" href="https://luottech.com.br">Visitar luottech.com.br</a></p>
-<p class="st"><b>Tecnologias:</b> Next.js, React, TypeScript, Tailwind CSS, Supabase, Vitest, GitHub Actions</p>
-</div></section>
+<main id="desk">
+<section class="w" id="me" aria-label="Sobre"><div class="t"></div><div class="c p"><div class="eu1"><img src="otavio.jpg" width="360" height="360" alt="Otávio Ribeiro sorrindo"><h1>Olá, eu sou o Otávio.</h1></div><p>Desenvolvedor full-stack. Crio sistemas web para<br><span id="troca">confecções</span></p><p>Da conversa com o cliente à publicação e ao suporte.</p>
+<ul class="li"><li><button data-o="prod"><span class="i" style="background:#1f49d6" data-i="prod"></span><span>Gestão da produção<small>Com demonstração para usar</small></span></button></li><li><button data-o="crm"><span class="i" style="background:#8e1f27" data-i="crm"></span><span>CRM ligado ao WhatsApp<small>Veja uma conversa virar venda</small></span></button></li><li><button data-o="luot"><span class="i" style="background:#0d1b3e" data-i="luot"></span><span>LUOT Service<small>Plataforma própria, no ar</small></span></button></li><li><button data-o="traj"><span class="i" style="background:#7a4b12" data-i="traj"></span><span>Trajetória<small>De aprendiz de loja a desenvolvedor</small></span></button></li></ul></div></section>
+<style>
+#luot figure{margin:0;height:190px;overflow:hidden;background:#101728}#luot figure img{width:100%;transition:transform 5s ease-in-out}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}.num b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.04em}.num span{font-size:13px;color:var(--soft)}
+.tec{margin-top:16px;font-size:14px;color:var(--soft)}
+</style>
+<section class="w" id="luot" aria-label="LUOT Service"><div class="t"></div><div class="c"><figure><img src="luot.jpg" width="1373" height="767" alt="Página inicial da LUOT Service"></figure><div class="p"><div class="num"><div><b data-n="25">25</b><span>categorias de prestador</span></div><div><b data-n="60" data-s="+">60+</b><span>telas</span></div><div><b data-n="900" data-s="+">900+</b><span>testes automáticos</span></div></div><p>O cliente encontra o profissional. O prestador organiza agenda, orçamentos, ordens de serviço, vendas e financeiro.</p><p style="margin-top:18px"><a class="go" href="https://luottech.com.br">Visitar o site</a></p><p class="tec">Next.js, React, TypeScript, Supabase com RLS, Vitest, GitHub Actions</p></div></div><div class="hw"><h2>Como foi feito</h2><dl><dt>O problema</dt><dd>O prestador de serviço espalha agenda, orçamento e cobrança entre caderno, planilha e WhatsApp.</dd><dt>A decisão</dt><dd>Várias empresas usam o mesmo sistema, então a separação dos dados fica no próprio banco (RLS). Há testes que tentam ler dados de outra empresa e precisam falhar.</dd><dt>O que entregou</dt><dd>25 categorias, mais de 60 telas e mais de 900 testes automatizados, com 14 dias grátis para o prestador testar.</dd></dl></div></section>
+<style>
+#tela{position:relative;background:#eef3f8}#tela .go{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--coral);box-shadow:0 0 0 0 #d9482b88;animation:pulso 2.4s infinite;white-space:nowrap}@keyframes pulso{70%{box-shadow:0 0 0 18px #d9482b00}100%{box-shadow:0 0 0 0 #d9482b00}}
+#tela iframe{display:block;width:100%;height:min(62dvh,600px);border:0;background:#fff}.max #tela iframe{height:calc(var(--livre) - 44px)}#prod.vivo .p{display:none}
+
+</style>
+<section class="w" id="prod" aria-label="Gestão da produção"><div class="t"></div><div class="c"><div id="tela"><img src="c-tempo-real.jpg" width="1440" height="900" alt="Produção em tempo real, com um cartão por costureira"><button class="go" id="usar">Usar a demonstração</button></div><div class="p"><p><b>Quem está produzindo o quê, agora.</b> Pedido dividido em lotes e etapas, app de celular por QR code para as costureiras, painel para TV e relatórios em PDF e Excel.</p><p class="tec">JavaScript, API na Vercel, PostgreSQL/Supabase. Dados da demonstração fictícios.</p></div></div><div class="hw"><h2>Como foi feito</h2><dl><dt>O problema</dt><dd>A gestão não sabia, na hora, quem estava com qual peça e se o pedido sairia no prazo.</dd><dt>A decisão</dt><dd>As costureiras são mais velhas, então o app precisava ser muito simples. No lugar do login, um QR code; na tela, botões grandes e só os pedidos liberados para o dia.</dd><dt>O que entregou</dt><dd>No ar desde outubro de 2026. Pedido, etapa, tempo de cada atividade e prazo ficam no mesmo lugar, do celular da costureira ao painel na TV.</dd></dl></div></section>
+<style>
+#crm .c{display:grid;grid-template-columns:1.1fr 1fr;height:372px;flex:none;overflow:hidden}
+#zap{background:#e7ded3;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+#zap p{max-width:90%;padding:8px 12px;border-radius:12px 12px 12px 3px;background:#fff;font-size:14px;line-height:1.4;align-self:flex-start;animation:msg .35s cubic-bezier(.2,.9,.3,1.3)}#zap p.eu{align-self:flex-end;background:#d3f3c6;border-radius:12px 12px 3px 12px}
+#zap p.dig{display:flex;gap:4px;padding:13px}#zap .dig i{width:7px;height:7px;border-radius:50%;background:#7c8f94;animation:dig 1s infinite}#zap .dig i+i{animation-delay:.15s}#zap .dig i+i+i{animation-delay:.3s}
+@keyframes msg{from{opacity:0;transform:translateY(14px) scale(.94)}}@keyframes dig{40%{transform:translateY(-5px)}}
+#fic{background:#15110f;color:#f3ece4;padding:16px;display:flex;flex-direction:column;gap:9px;font-size:14px;overflow:hidden}#fic h2{font-size:17px}
+#fic dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}#fic dt{color:#b3a79b}#fic dd{margin:0;text-align:right;font-weight:600;min-height:21px;border-radius:5px;padding:0 5px}.novo{animation:novo 1.3s}@keyframes novo{0%{background:#ffb02e;color:#15110f}}
+#eta{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#eta i{height:7px;border-radius:9px;background:#3b322c;overflow:hidden}#eta i::after{content:"";display:block;height:100%;background:#ffb02e;width:0;transition:width .6s}#eta i.ok::after{width:100%}
+#av{margin-top:auto;min-height:62px;padding:9px 12px;border-radius:10px;background:#2b2118;font-size:13px;line-height:1.45}
+#crm .pe{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font-size:13px;color:var(--soft)}#crm .pe .go{min-height:44px;flex:none}
+
+</style>
+<section class="w" id="crm" aria-label="CRM ligado ao WhatsApp"><div class="t"></div><div class="c"><div id="zap"></div><div id="fic"><h2>Ana Souza</h2><div><div id="eta"><i></i><i></i><i></i><i></i></div><span id="etn" style="font-size:13px;color:#ffcf7d">Novo contato</span></div><dl><dt>Projeto</dt><dd id="f0"></dd><dt>Local</dt><dd id="f1"></dd><dt>Tamanho</dt><dd id="f2"></dd><dt>Dia</dt><dd id="f3"></dd><dt>Valor</dt><dd id="f4"></dd></dl><div id="av">Lendo a conversa aberta</div></div></div><div class="pe"><span>Simulação do sistema feito para um estúdio de tatuagem. Next.js, Supabase, extensão de navegador e IA.</span><button class="go alt" id="rep">Repetir</button></div><div class="hw"><h2>Como foi feito</h2><dl><dt>O problema</dt><dd>A venda acontecia no WhatsApp e o registro ficava para depois. Resultado: cliente duplicado, valor diferente e retorno esquecido.</dd><dt>A decisão</dt><dd>Em vez de contratar a API paga, criei uma extensão que coloca o CRM ao lado do WhatsApp Web. Ela escreve a mensagem, mas quem envia é sempre a pessoa.</dd><dt>O que entregou</dt><dd>Os dois números do estúdio, vendas e suporte, no mesmo painel. Conversa, pipeline e agenda são atualizados sem trocar de tela.</dd></dl></div></section>
+<style>
+#traj{left:30%;top:6%;width:clamp(400px,34vw,600px)}#traj h2{font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.tl{list-style:none;padding:0;margin:18px 0 30px;position:relative}.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:22px;width:2px;background:#cfe0e0;transform-origin:0 0;animation:cresce 1.2s ease-out}@keyframes cresce{from{transform:scaleY(0)}}
+.tl li{position:relative;padding:0 0 20px 34px;animation:surge .5s ease-out backwards}.tl li:nth-child(2){animation-delay:.15s}.tl li:nth-child(3){animation-delay:.3s}.tl li:nth-child(4){animation-delay:.45s}@keyframes surge{from{opacity:0;transform:translateX(18px)}}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 0 0 2px var(--coral)}
+.tl b{display:block}.tl small{font-size:14px;color:var(--teal);font-weight:600}.tl p{font-size:15px;color:var(--soft)}
+.et{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px}.et li{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:11px 14px;border-radius:11px;background:#eaf3f3;font-size:15px}
+.hw{position:absolute;inset:44px 0 0;z-index:3;background:#0f3f50;color:#fff;padding:clamp(18px,4vw,30px);overflow:auto;visibility:hidden;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.9,.25,1),visibility 0s .45s}.how .hw{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.hw h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.03em;line-height:1.1}.hw dl{margin:0;max-width:62ch}.hw dt{font-weight:600;color:#ffcf7d;margin:18px 0 3px}.hw dd{margin:0}
+.t .cf{margin-left:auto;width:auto;min-width:0;padding:0 12px;font-weight:600;font-size:14px;color:var(--teal);white-space:nowrap}.t .cf::before{content:none!important}.t .cf:hover{text-decoration:underline}
+</style>
+<section class="w" id="traj" aria-label="Trajetória"><div class="t"></div><div class="c p"><h2>De aprendiz de loja a desenvolvedor</h2>
+<ol class="tl"><li><small>2026 até hoje</small><b>Fundador e desenvolvedor, Luot Tecnologia</b><p>Sistemas sob demanda e produto próprio, da conversa com o cliente ao suporte.</p></li><li><small>2026 até hoje</small><b>Técnico de Informática, Hospital Universitário Santa Terezinha</b><p>Suporte ao sistema de gestão hospitalar e investigação de problemas com SQL em Oracle.</p></li><li><small>2021 a 2023</small><b>Jovem Aprendiz, Pittol Calçados</b><p>Entrei na loja e fui chamado para a TI. Comecei consertando computadores e passei a atender também as outras lojas.</p></li><li><small>Em andamento</small><b>Formação</b><p>Análise e Desenvolvimento de Sistemas (UNOESC), Ciência de Dados (Wyden), Full-Stack e inglês (Rocketseat).</p></li></ol>
+<h2>Como eu trabalho</h2><ul class="et"><li><b>Conversa</b><span>Entendo o problema com quem vai usar.</span></li><li><b>Protótipo</b><span>Mostro as telas antes de programar.</span></li><li><b>Construção</b><span>Entrego em partes, para testar cedo.</span></li><li><b>Publicação</b><span>Coloco no ar nas contas do cliente.</span></li><li><b>Suporte</b><span>Corrijo e melhoro a partir do uso real.</span></li></ul></div></section>
+<section class="w" id="fale" aria-label="Contato"><div class="t"></div><div class="c p"><h2 style="font-size:30px;line-height:1.1;letter-spacing:-.03em">Vamos conversar?</h2><p style="margin:10px 0 20px;color:var(--soft)">Joaçaba, SC. Respondo por WhatsApp ou e-mail.</p><div style="display:grid;gap:10px"><a class="go" href="https://wa.me/5549991745369">WhatsApp (49) 99174-5369</a><a class="go alt" href="mailto:otaviorbrs@gmail.com">otaviorbrs@gmail.com</a><a class="go alt" href="https://www.linkedin.com/in/ot%C3%A1vio-ribeiro07/">LinkedIn</a><a class="go alt" href="https://github.com/otavioribeiroeng">GitHub</a></div></div></section>
+<nav id="dock" aria-label="Janelas"></nav>
 </main>
-<footer class="band" style="background:var(--blue);color:#fff"><div class="in"><h2>Vamos conversar</h2><p style="margin-top:14px">Respondo por e-mail em <a style="color:#fff" href="mailto:otaviorbrs@gmail.com">otaviorbrs@gmail.com</a> ou pelo <a style="color:#fff" href="https://www.linkedin.com/in/ot%C3%A1vio-ribeiro07/">LinkedIn</a>.</p></div></footer>
-<script>{document.getElementById('abrir').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='demo/index.html';f.title='Demonstração do sistema de produção';document.getElementById('box').replaceChildren(f);f.focus()})}</script>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,MQ=matchMedia('(max-width:820px),(max-height:520px)'),cel=()=>MQ.matches,esp=ms=>new Promise(r=>setTimeout(r,ms));
+const S=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={me:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'),prod:S('<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 3-7 3-8 0z"/>'),crm:S('<path d="M4 20l1.500-4.500A8 8 0 1 1 9 19z"/><path d="M9 11h6"/>'),luot:S('<path d="M14.500 6.500a4 4 0 0 0-5.300 5.200L3.500 17.500l3 3 5.800-5.700a4 4 0 0 0 5.200-5.300L15 12l-3-3z"/>'),traj:S('<path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/>'),fale:S('<path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/>')};
+const AP=[['me','Sobre','#17637a'],['prod','Produção','#1f49d6'],['crm','CRM','#8e1f27'],['luot','LUOT','#0d1b3e'],['traj','Trajetória','#7a4b12'],['fale','Contato','#d9482b']],TIT={me:'sobre',prod:'gestão da produção',crm:'crm e whatsapp',luot:'luottech.com.br',traj:'trajetória',fale:'contato'};
+$('#dock').innerHTML=AP.map(([k,n,c])=>`<button data-o="${k}" id="d-${k}"><span class="i" style="background:${c}">${IC[k]}</span>${n}</button>`).join('');
+$$('[data-i]').forEach(e=>e.innerHTML=IC[e.dataset.i]);
+$$('.w').forEach(w=>$('.t',w).innerHTML=`<button data-x aria-label="Fechar"></button><button data-x aria-label="Minimizar"></button><button data-m aria-label="Ampliar"></button><span>${TIT[w.id]}</span>${$('.hw',w)?'<button class="cf" data-h aria-expanded="false">Como foi feito</button>':''}`);
+let z=10;const frente=w=>{$$('.w').forEach(o=>o.classList.toggle('at',o===w));w.style.zIndex=++z};
+const rota=(w,k)=>{const a=w.getBoundingClientRect(),b=$('#d-'+k+' .i').getBoundingClientRect();return `translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(${b.width/a.width},${b.height/a.height})`};
+const aoAbrir={luot(){$$('#luot b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now();if(calmo)return;const f=t=>{const q=Math.min(1,(t-t0)/1300);b.textContent=Math.round(n*(1-Math.pow(1-q,3)))+(q<1?'':s);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)});const im=$('#luot figure img');im.style.transform='';if(!cel())setTimeout(()=>im.style.transform='translateY(-18%)',900)},crm(){simular()}};
+const cabe=w=>{if(cel()||w.classList.contains('max'))return;const mx=$('#dock').offsetTop-8-w.offsetHeight;if(w.offsetTop>mx)w.style.top=Math.max(8,mx)+'px';const mr=innerWidth-w.offsetWidth-12;if(w.offsetLeft>mr)w.style.left=Math.max(8,mr)+'px'};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{$$('.w').forEach(w=>{if(!w.dataset.mv){w.style.left=w.style.top=''}});$$('.w:not([hidden])').forEach(cabe)},120)});
+MQ.addEventListener('change',()=>{if(cel()&&$('#me').hidden)abrir('me',1)});
+/* no celular, puxar a barra da janela para baixo fecha */
+$$('.w:not(#me)').forEach(w=>{const t=$('.t',w);t.addEventListener('pointerdown',e=>{if(!cel()||e.target.closest('button'))return;const y=e.clientY;let d=0;t.setPointerCapture(e.pointerId);const mv=v=>{d=Math.max(0,v.clientY-y);w.style.transform=`translateY(${d}px)`},up=()=>{t.removeEventListener('pointermove',mv);w.style.transform='';if(d>90)fechar(w.id)};t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up,{once:true});t.addEventListener('pointercancel',up,{once:true})})});
+function abrir(k,ini){const w=$('#'+k),novo=w.hidden;w.hidden=false;if(novo)cabe(w);frente(w);$('#d-'+k).classList.add('ab');if(novo){if(!calmo){w.animate([{transform:rota(w,k),opacity:.2,borderRadius:'40px'},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,1.15,.35,1)'});if(!ini){const i=$('#d-'+k+' .i');i.classList.remove('pula');void i.offsetWidth;i.classList.add('pula')}}aoAbrir[k]?.()}}
+function fechar(k){const w=$('#'+k),fim=()=>{w.hidden=true;w.classList.remove('at','max');const r=$$('.w:not([hidden])').sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(r)frente(r);else if(cel())abrir('me')};$('#d-'+k).classList.remove('ab');if(k==='crm')vez++;if(calmo)return fim();w.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:rota(w,k),opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).onfinish=e=>{fim();e.target.cancel()}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]'),m=e.target.closest('[data-m]'),hh=e.target.closest('[data-h]');if(hh){const w=hh.closest('.w'),on=w.classList.toggle('how');hh.textContent=on?'Voltar':'Como foi feito';hh.setAttribute('aria-expanded',on);return}if(o){const w=$('#'+o.dataset.o);if(o.closest('#dock')&&!w.hidden&&w.classList.contains('at')&&!(cel()&&w.id==='me'))fechar(w.id);else abrir(w.id)}else if(x)fechar(x.closest('.w').id);else if(m)ampliar(m.closest('.w'))});
+function ampliar(w){const a=w.getBoundingClientRect();w.classList.toggle('max');const b=w.getBoundingClientRect();if(!calmo)w.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.width/b.width},${a.height/b.height})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'})}
+$$('.w').forEach(w=>{w.addEventListener('pointerdown',()=>frente(w));const t=$('.t',w);t.addEventListener('dblclick',e=>{if(!cel()&&!e.target.closest('button'))ampliar(w)});t.addEventListener('pointerdown',e=>{if(cel()||e.target.closest('button')||w.classList.contains('max'))return;const x=e.clientX-w.offsetLeft,y=e.clientY-w.offsetTop;t.setPointerCapture(e.pointerId);const mv=v=>{w.style.left=Math.max(60-w.offsetWidth,Math.min(innerWidth-60,v.clientX-x))+'px';w.style.top=Math.max(0,Math.min(innerHeight-150,v.clientY-y))+'px'},up=()=>{t.removeEventListener('pointermove',mv);document.body.classList.remove('arr')};document.body.classList.add('arr');w.dataset.mv=1;t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up,{once:true});t.addEventListener('pointercancel',up,{once:true})})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const w=$('.w.at');if(w&&!(cel()&&w.id==='me'))fechar(w.id)}});
+const dk=$('#dock');if(!calmo&&matchMedia('(hover:hover)').matches){dk.addEventListener('pointermove',e=>$$('.i',dk).forEach(i=>{const r=i.parentNode.getBoundingClientRect(),d=Math.abs(e.clientX-r.x-r.width/2);i.style.transform=`scale(${1+.38*Math.max(0,1-d/130)})`}));dk.addEventListener('pointerleave',()=>$$('.i',dk).forEach(i=>i.style.transform=''));
+addEventListener('pointermove',e=>{const f=e.clientX/innerWidth-.5;$$('#mor svg').forEach(s=>s.style.transform=`translateX(${-f*s.dataset.p}px)`)})}
+const T=['manha','dia','tarde','noite'],sky=$('#sky'),h=new Date().getHours();sky.dataset.t=h<5||h>=19?'noite':h<9?'manha':h<17?'dia':'tarde';$('#ceu').onclick=()=>sky.dataset.t=T[(T.indexOf(sky.dataset.t)+1)%4];
+const rel=()=>$('#hora').textContent=new Date().toLocaleString('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit'});rel();setInterval(rel,10000);
+const PAL=['confecções','estúdios','prestadores de serviço','empresas reais'];let pi=0;if(!calmo)setInterval(()=>{const e=$('#troca');e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],{duration:220,fill:'forwards'}).onfinish=()=>{e.textContent=PAL[pi=(pi+1)%4];e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:300,fill:'forwards',easing:'ease-out'})}},2600);
+$('#usar').onclick=()=>{const f=document.createElement('iframe');f.src='demo/index.html';f.title='Demonstração do sistema de produção';$('#tela').replaceChildren(f);$('#prod').classList.add('vivo');if(!cel()&&!$('#prod').classList.contains('max'))ampliar($('#prod'))};
+let vez=0;const RO=[['c','Oi! Quero tatuar uma rosa no antebraço, traço fino.',[[0,'Rosa, traço fino'],[1,'Antebraço']],0,'Identifiquei o projeto e o local'],['e','Que legal! Qual tamanho você imagina?'],['c','Uns 12 cm. Pode ser no sábado?',[[2,'12 cm'],[3,'Sábado']],1,'Horário livre: sábado, 10h'],['e','Pode! Fica R$ 800, com taxa de R$ 100 para reservar.',[[4,'R$ 800']],2,'Próximo passo: conferir o Pix da taxa'],['c','Fechado, mandei o comprovante.',[],2,'Comprovante recebido. Confira antes de agendar'],['e','Conferido! Te espero sábado às 10h.',[[3,'Sábado, 10h']],3,'Sessão agendada e venda no pipeline']],ET=['Novo contato','Em orçamento','Pix pendente','Agendado'];
+async function simular(){const v=++vez,zp=$('#zap'),et=n=>{$$('#eta i').forEach((i,j)=>i.classList.toggle('ok',j<=n));$('#etn').textContent=ET[n]};zp.replaceChildren();for(let i=0;i<5;i++)$('#f'+i).textContent='';et(0);$('#av').textContent='Lendo a conversa aberta';if(!calmo)await esp(900);
+for(const [q,tx,fs,n,av] of RO){if(v!==vez)return;if(!calmo){const d=document.createElement('p');d.className='dig'+(q==='e'?' eu':'');d.innerHTML='<i></i><i></i><i></i>';zp.append(d);await esp(1000);if(v!==vez)return;d.remove()}const p=document.createElement('p');p.textContent=tx;if(q==='e')p.className='eu';zp.append(p);if(!calmo)await esp(650);if(v!==vez)return;for(const [i,t] of fs||[]){const d=$('#f'+i);d.textContent=t;d.classList.remove('novo');void d.offsetWidth;d.classList.add('novo');if(!calmo)await esp(260)}if(av){et(n);$('#av').textContent=av}if(!calmo)await esp(1100)}}
+$('#rep').onclick=simular;
+(async()=>{const ord=cel()?['me']:innerWidth<1150||innerHeight<720?['me','prod']:['luot','prod','me','crm'];$$('.w').forEach(w=>w.hidden=true);requestAnimationFrame(()=>requestAnimationFrame(()=>sky.classList.add('on')));if(!calmo)$$('#dock>button').forEach((b,i)=>b.animate([{transform:'translateY(120px)'},{transform:'none'}],{duration:600,delay:150+i*70,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}));if(!calmo)await esp(600);for(const k of ord){abrir(k,1);if(!calmo)await esp(200)}})();
+}</script>
+
+<style>
+.arr iframe{pointer-events:none}
+@media(min-width:1800px) and (min-height:950px){body{font-size:18px}.li button{font-size:17px;min-height:68px}.li small{font-size:15px}#bar{font-size:17px}#dock button{width:92px;font-size:15px}#dock .i{width:70px;height:70px;border-radius:20px}:root{--livre:calc(100dvh - var(--bar) - 150px)}#crm .c{height:440px}#zap p,#fic,.tec,.t{font-size:16px}#luot figure{height:240px}}
+@media(max-height:800px) and (min-width:821px){#luot figure{height:120px}#me .li{margin-top:12px}#me .li button{min-height:44px;padding:2px 4px}#me .i{width:34px;height:34px}#me p{margin-top:7px;font-size:15px}#me .eu1 h1{font-size:25px}#me .eu1 img{width:78px}#me .p,.p{padding:16px 20px}}
+/* celular e tablet: uma janela por vez, como aplicativo */
+@media(max-width:820px),(max-height:520px){
+.w{left:calc(12px + var(--sl))!important;right:calc(12px + var(--sr));top:12px!important;width:auto!important;max-width:680px;margin-inline:auto}.w:not(#me):not(#fale){height:var(--livre)}
+.t{cursor:default;height:48px}.t button{width:44px;height:48px}.t button+button:not(.cf){display:none}.t .cf{width:auto;font-size:14px}.hw{inset:48px 0 0}.t button::before{width:18px;height:18px}#me .t button{display:none}.eu1 img{width:clamp(72px,22vw,110px)}#me .eu1 h1{font-size:clamp(23px,6.6vw,40px)}.et li{grid-template-columns:104px 1fr}#me .t span{margin-left:12px}
+#me h1{font-size:clamp(28px,8.6vw,46px)}.p{padding:clamp(16px,5vw,30px)}
+#dock{width:calc(100vw - 20px - var(--sl) - var(--sr));max-width:480px;justify-content:space-around;gap:0;padding:11px 6px;bottom:calc(14px + var(--sb))}#dock button{flex:1;width:auto;font-size:clamp(10.5px,2.9vw,13.5px);letter-spacing:-.02em}#dock .i{width:clamp(38px,11.500vw,56px);height:clamp(38px,11.500vw,56px);border-radius:15px}
+#desk:has(.at:not(#me)) .w:not(.at){visibility:hidden}
+#tela img{height:clamp(190px,34dvh,380px);width:100%;object-fit:cover;object-position:left top}#luot figure{height:auto;max-height:36dvh}
+#prod.vivo .c{display:flex;overflow:hidden}#prod.vivo #tela{flex:1}#prod.vivo iframe{height:100%}
+#crm .c{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:auto;flex:1}#crm #av{margin-top:2px;min-height:0}#crm .pe{padding:8px 14px}}
+@media(max-width:820px) and (max-height:700px){#fic{padding:12px 14px;gap:6px;font-size:13px}#fic h2{display:none}#fic dl{gap:2px 12px}#crm .pe span{display:none}#crm .pe{justify-content:flex-end}}
+@media(max-width:820px) and (max-height:600px){:root{--livre:calc(100dvh - var(--bar) - 134px - var(--sb))}#me .p{padding:12px 16px}#me .eu1 img{width:62px}#me .eu1 h1{font-size:22px}#me p{margin-top:6px;font-size:14px;line-height:1.4}#me .li{margin-top:8px}#me .li button{min-height:44px;padding:2px 4px}#me .i{width:34px;height:34px}}
+@media(max-width:340px){.num b{font-size:24px}#dock .i{width:40px;height:40px}}
+/* celular deitado: barra na lateral */
+@media(max-height:520px){:root{--bar:calc(38px + var(--st));--livre:calc(100dvh - var(--bar) - 20px - var(--sb))}#ceu{height:38px}
+#dock{left:calc(8px + var(--sl));top:50%;bottom:auto;translate:0 -50%;width:auto;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:20px}#dock button{flex:none;width:54px;font-size:0;padding:3px 0 5px;gap:0}#dock .i{width:clamp(30px,10.500dvh,42px);height:clamp(30px,10.500dvh,42px);border-radius:12px}#dock .ab::after{bottom:-1px}
+.w{left:calc(82px + var(--sl))!important;top:10px!important;max-width:none}.w:not(#me):not(#fale){height:var(--livre)}
+#me .p{display:grid;grid-template-columns:1fr 1.1fr;gap:4px 28px}#me .eu1 img{width:76px}#me .eu1 h1{font-size:24px}#me .li button{min-height:50px}#me .li{grid-column:2;grid-row:1/9;margin:0;border-top:0}#fale .p>div{grid-template-columns:1fr 1fr!important}
+#crm .c{grid-template-columns:1.1fr 1fr;grid-template-rows:minmax(0,1fr)}#fic{padding:10px 14px;gap:5px;font-size:13px}#fic h2{display:none}#fic dl{gap:1px 12px}#crm .pe{display:none}
+#luot .c,#prod:not(.vivo) .c{display:grid;grid-template-columns:1fr 1fr;align-items:start}#luot figure{height:100%;max-height:none}#luot figure img{height:100%;object-fit:cover;object-position:left}#prod:not(.vivo) #tela,#prod:not(.vivo) #tela img{height:100%}}
+</style>
 </body></html>
